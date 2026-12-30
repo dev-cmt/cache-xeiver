@@ -1068,97 +1068,7 @@
             update_selected_variants();
             get_variant();
         });
-
-        // $(document).on('click', '.attr_img', function() {
-        //     $('#main_product_image .xzoom-container img').css('display', 'none');
-        //     $('#main_product_image .xzoom-container').append("<img class='float-thumb' src=" + $(this).prop('src') + ">");
-        // });
-
-        // $(document).on('click', '.thumb-img.thumb-border', function() {
-        //     $('#main_product_image .xzoom-container img').css('display', 'block');
-        //     $('.float-thumb').css('display', 'none');
-        // });
     </script>
-
-    {{-- <script>
-        // Responsive image section toggle
-        function checkWidth() {
-            var $container = $(".responsive_single_product");
-            if ($(window).width() <= 768) {
-                $container.find('.small-row').show();
-                $container.find('.desktop-row').hide();
-            } else {
-                $container.find('.small-row').hide();
-                $container.find('.desktop-row').show();
-            }
-        }
-
-        // Panzoom setup for image
-        function setupPanzoom(imgSelector, containerSelector) {
-            const elem = document.querySelector(containerSelector);
-            const image = elem.querySelector(imgSelector);
-            if (image.panzoomInstance) {
-                image.panzoomInstance.destroy();
-            }
-            image.panzoomInstance = Panzoom(image, {
-                maxScale: 5,
-                minScale: 1,
-                contain: 'outside'
-            });
-            // elem.addEventListener('wheel', image.panzoomInstance.zoomWithWheel);
-            elem.addEventListener('click', function(e) {
-                e.preventDefault();
-                if (image.panzoomInstance.getScale() > 1) {
-                    image.panzoomInstance.reset({
-                        animate: true
-                    });
-                } else {
-                    image.panzoomInstance.zoomToPoint(2, e, {
-                        animate: true
-                    });
-                }
-            });
-        }
-
-        $(document).ready(function() {
-            checkWidth();
-            // Initial panzoom setup for mobile
-            setupPanzoom('img', '#panzoom');
-
-            // Thumbnail click
-            $(document).on('click', '.thumb-img', function() {
-                var newImageUrl = $(this).data('image');
-                $('.thumb-img').removeClass('thumb-border');
-                $(this).addClass('thumb-border');
-                $('#main_product_image .xzoom-container img').attr('src', newImageUrl);
-                setupPanzoom('img', '#panzoom');
-            });
-
-            // Prev/Next buttons
-            $(document).on('click', '.prev', function() {
-                var currentThumb = $('.thumb-img.thumb-border');
-                var prevThumb = currentThumb.prev('.thumb-img');
-                if (prevThumb.length) prevThumb.trigger('click');
-            });
-            $(document).on('click', '.next', function() {
-                var currentThumb = $('.thumb-img.thumb-border');
-                var nextThumb = currentThumb.next('.thumb-img');
-                if (nextThumb.length) nextThumb.trigger('click');
-            });
-
-            // Attribute image click: show image and enable zoom
-            $(document).on('click', '.attr_img', function() {
-                var imgSrc = $(this).prop('src');
-                $('#main_product_image .xzoom-container img').attr('src', imgSrc);
-                setupPanzoom('.float-thumb', '#panzoom');
-            });
-
-        });
-
-        $(window).resize(function() {
-            checkWidth();
-        });
-    </script> --}}
 
     <script>
         $(document).ready(function () {
@@ -1355,7 +1265,6 @@
                 updateMainImage($('.thumbs .thumb-img').first());
             }
 
-            // ===== Attribute Image Change (user clicks color/image) =====
             // ===== Attribute Image Change (user clicks color/image) =====
             $(document).on('change', '.d-row.attr_checkbox', function () {
                 var imgSrc = $(this).data('image');

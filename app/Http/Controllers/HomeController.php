@@ -559,21 +559,28 @@ class HomeController extends Controller
      */
     public function placeOrder(Request $request)
     {
-        $request->validate(['customer_phone' => 'required|min:11|max:11'], [
+        $request->validate([
+            'customer_name'    => ['required', 'string', 'max:255'],
+            'customer_phone'   => ['required', 'regex:/^[0-9]{11}$/'],
+            'customer_address' => ['required', 'string', 'max:1000'],
+        ], [
+            'customer_name.required'    => 'আপনার নাম লিখুন',
+            'customer_name.max'         => 'নাম ২৫৫ অক্ষরের মধ্যে লিখুন',
             'customer_phone.required' => 'অনুগ্রহ করে আপনার মোবাইল নাম্বারটি দিন',
-            'customer_phone.min'      => 'আপনার ১১ সংখ্যার মোবাইল নাম্বারটি দিন',
-            'customer_phone.max'      => 'আপনার ১১ সংখ্যার মোবাইল নাম্বারটি দিন',
+            'customer_phone.regex'    => 'আপনার ১১ সংখ্যার মোবাইল নাম্বারটি দিন',
+            'customer_address.required' => 'আপনার সম্পূর্ণ ঠিকানা লিখুন',
+            'customer_address.max'      => 'ঠিকানা ১০০০ অক্ষরের মধ্যে লিখুন',
         ]);
 
         // // Detect Fake Order Submission
-        // if (session()->has('fake-prevent') && session()->get('fake-prevent')['time'] > now()) {
-        //     \Cart::clear();
-        //     return redirect()->route('confiirm.order')->with('success', 'Order Placed Successfully');
-        // } else {
-        //     session()->forget('fake-prevent');
-        //     $expiresAt = now()->addMinutes(5);
-        //     session()->put('fake-prevent', ['time' => $expiresAt]);
-        // } // End Detect Fake Order Submission
+        if (session()->has('fake-prevent') && session()->get('fake-prevent')['time'] > now()) {
+            \Cart::clear();
+            return redirect()->route('confiirm.order')->with('success', 'Order Placed Successfully');
+        } else {
+            session()->forget('fake-prevent');
+            $expiresAt = now()->addMinutes(5);
+            session()->put('fake-prevent', ['time' => $expiresAt]);
+        } // End Detect Fake Order Submission
 
         $carts = \Cart::getContent();
         if ($carts->count() === 0) {

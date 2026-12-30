@@ -71,7 +71,11 @@
                                         <div class="form-group mb-3">
                                             <label for="customer_name">আপনার নাম <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control  mt-2" id="customer_name"
-                                                name="customer_name" placeholder="আপনার নাম লিখুন" required>
+                                                name="customer_name" placeholder="আপনার নাম লিখুন"
+                                                value="{{ old('customer_name') }}" aria-describedby="customer_name_error" required>
+                                            @error('customer_name')
+                                                <small id="customer_name_error" class="text-danger d-block mt-1">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group mb-3">
@@ -79,7 +83,11 @@
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control mt-2" id="customer_phone"
                                                 name="customer_phone" placeholder="১১ সংখ্যার ফোন নাম্বার লিখুন"
-                                                minlength="11" required>
+                                                value="{{ old('customer_phone') }}" inputmode="numeric" autocomplete="tel"
+                                                maxlength="11" aria-describedby="customer_phone_error" required>
+                                            @error('customer_phone')
+                                                <small id="customer_phone_error" class="text-danger d-block mt-1">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group mb-3">
@@ -87,7 +95,11 @@
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control mt-2" id="customer_address"
                                                 name="customer_address"
-                                                placeholder="(গ্রাম+থানা+জেলা) সহ সম্পূর্ণ ঠিকানা লিখুন" required>
+                                                placeholder="(গ্রাম+থানা+জেলা) সহ সম্পূর্ণ ঠিকানা লিখুন"
+                                                value="{{ old('customer_address') }}" aria-describedby="customer_address_error" required>
+                                            @error('customer_address')
+                                                <small id="customer_address_error" class="text-danger d-block mt-1">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group mb-3" id="area_section">
