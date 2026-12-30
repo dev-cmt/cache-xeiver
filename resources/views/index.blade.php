@@ -7,7 +7,13 @@
             @foreach ($sliders as $key => $item)
                 <div class="image">
                     <a href="{{ $item->slider_url ?? $item->button_url ?? 'javascript:void(0)' }}">
-                        <img src="{{ !empty($item->get_img) ? asset($item->get_img->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')) }}"
+                        <img  {!! img_attrs(!empty($item->get_img) ? asset($item->get_img->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 100vw, 100vw',
+                                                'width' => 1440,
+                                                'height' => 695,
+                                            ]) !!}
                             alt="{{ $item->title ?? '' }}">
                     </a>
                 </div>
@@ -31,12 +37,30 @@
                         <div class="product-item">
                             <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                 <div class="image">
-                                    <img src="{{ !empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')) }}"
+                                    <img  {!! img_attrs(!empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 25vw',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                         class="thumb-img" alt="{{ $item->name ?? '' }}">
                                     @if (!empty($item->get_hover) && !empty($item->get_hover->file_url))
-                                        <img src="{{ asset($item->get_hover->file_url) }}" alt="{{ $item->name ?? '' }}" class="hover-img">
+                                        <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}" class="hover-img">
                                     @elseif (!empty($item->hover_image))
-                                        <img src="{{ asset($item->hover_image) }}" alt="{{ $item->name ?? '' }}" class="hover-img">
+                                        <img  {!! img_attrs(asset($item->hover_image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}" class="hover-img">
                                     @endif
                                 </div>
                                 <span class="product-name">{{ $item->name ?? '' }}</span>
@@ -90,13 +114,31 @@
                         <div class="product-item">
                             <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                 <div class="image">
-                                    <img src="{{ !empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')) }}"
+                                    <img  {!! img_attrs(!empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                         class="thumb-img" alt="{{ $item->name ?? '' }}">
                                     @if (!empty($item->get_hover) && !empty($item->get_hover->file_url))
-                                        <img src="{{ asset($item->get_hover->file_url) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @elseif (!empty($item->hover_image))
-                                        <img src="{{ asset($item->hover_image) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->hover_image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @endif
                                 </div>
@@ -151,13 +193,31 @@
                         <div class="product-item">
                             <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                 <div class="image">
-                                    <img src="{{ !empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')) }}"
+                                    <img  {!! img_attrs(!empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                         class="thumb-img" alt="{{ $item->name ?? '' }}">
                                     @if (!empty($item->get_hover) && !empty($item->get_hover->file_url))
-                                        <img src="{{ asset($item->get_hover->file_url) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @elseif (!empty($item->hover_image))
-                                        <img src="{{ asset($item->hover_image) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->hover_image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @endif
                                 </div>
@@ -212,13 +272,31 @@
                         <div class="product-item">
                             <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                 <div class="image">
-                                    <img src="{{ !empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')) }}"
+                                    <img  {!! img_attrs(!empty($item->get_thumb) ? asset($item->get_thumb->file_url) : (!empty($item->image_url) ? asset($item->image_url) : asset('frontEnd/images/no_image.png')), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                         class="thumb-img" alt="{{ $item->name ?? '' }}">
                                     @if (!empty($item->get_hover) && !empty($item->get_hover->file_url))
-                                        <img src="{{ asset($item->get_hover->file_url) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @elseif (!empty($item->hover_image))
-                                        <img src="{{ asset($item->hover_image) }}" alt="{{ $item->name ?? '' }}"
+                                        <img  {!! img_attrs(asset($item->hover_image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="{{ $item->name ?? '' }}"
                                             class="hover-img">
                                     @endif
                                 </div>

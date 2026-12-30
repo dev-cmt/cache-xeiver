@@ -29,10 +29,22 @@
                         <div class="product-item">
                             <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                 <div class="image">
-                                    <img src="{{ $item->get_thumb ? asset($item->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                    <img  {!! img_attrs($item->get_thumb ? asset($item->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                         class="thumb-img" alt="">
                                     @if ($item->get_hover)
-                                        <img src="{{ asset($item->get_hover->file_url) }}" alt="" class="hover-img">
+                                        <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="" class="hover-img">
                                     @endif
                                     <div class="absolute-product">
                                         @if ($item->sale_price > 0)

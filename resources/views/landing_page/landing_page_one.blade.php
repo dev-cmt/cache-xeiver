@@ -67,7 +67,13 @@
 
 <section class="section-one">
     <div class="image">
-        <img src="{{ asset($page_data['section_one_image']->file_url) }}" alt="">
+        <img  {!! img_attrs(asset($page_data['section_one_image']->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="">
     </div>
 </section>
 
@@ -105,7 +111,13 @@
             @if ($page_data['section_two_image'])
                 @foreach ($page_data['section_two_image'] as $image)
                     <div class="image-item">
-                        <img src="{{ asset($image) }}" alt="">
+                        <img  {!! img_attrs(asset($image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="">
                     </div>
                 @endforeach
             @endif
@@ -139,7 +151,13 @@
                         @if ($page_data['section_three_image'])
                             @foreach ($page_data['section_three_image'] as $image)
                                 <div class="image-item swiper-slide">
-                                    <img src="{{ asset($image) }}" alt="">
+                                    <img  {!! img_attrs(asset($image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="">
                                 </div>
                             @endforeach
                         @endif
@@ -200,7 +218,13 @@
                         @if ($page_data['section_five_image'])
                             @foreach ($page_data['section_five_image'] as $image)
                                 <div class="image-item swiper-slide">
-                                    <img src="{{ asset($image) }}" alt="">
+                                    <img  {!! img_attrs(asset($image), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt="">
                                 </div>
                             @endforeach
                         @endif
@@ -273,7 +297,13 @@
                                         checked disabled id="order-checkbox"> --}}
                                     </div>
                                     <div class="product-image">
-                                        <img src="{{ asset($item->get_thumb ? $item->get_thumb->file_url : '') }}"
+                                        <img  {!! img_attrs(asset($item->get_thumb ? $item->get_thumb->file_url : ''), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                              alt="">
                                     </div>
 
@@ -387,7 +417,13 @@
                                 {{-- <div class="order-item">
                                 <div class="order-left">
                                     <div class="product-image">
-                                        <img src="{{ asset($item->product->get_thumb ? $item->product->get_thumb->file_url : '') }}"
+                                        <img  {!! img_attrs(asset($item->product->get_thumb ? $item->product->get_thumb->file_url : ''), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                             alt="">
                                     </div>
                                     <div class="left-content">
@@ -408,7 +444,13 @@
                             <div class="order-item">
                                 <div class="order-left">
                                     <div class="product-image">
-                                        <img src="{{ asset($item->product->get_thumb ? $item->product->get_thumb->file_url : '') }}"
+                                        <img  {!! img_attrs(asset($item->product->get_thumb ? $item->product->get_thumb->file_url : ''), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                             alt="">
                                     </div>
                                     <div class="left-content">

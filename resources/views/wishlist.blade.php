@@ -119,7 +119,13 @@
                         @foreach ($products as $item)
                             <tr>
                                 <td>{{ $loop->index + 1 }}</td>
-                                <td><img src="{{ $item->get_thumb ? $item->get_thumb->file_url : '' }}"
+                                <td><img  {!! img_attrs($item->get_thumb ? $item->get_thumb->file_url : '', [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 96px, 120px',
+                                                'width' => 120,
+                                                'height' => 120,
+                                            ]) !!}
                                         alt="{{ $item->name }}">
                                 </td>
                                 <td>{{ $item->name }}</td>

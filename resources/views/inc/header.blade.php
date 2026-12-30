@@ -4,7 +4,13 @@
             <div class="large-device-header">
                 <div class="logo">
                     <a href="{{ url('/') }}"><img
-                            src="{{ $web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png') }}"
+                             {!! img_attrs($web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 160px, 200px',
+                                                'width' => 200,
+                                                'height' => 80,
+                                            ]) !!}
                             alt=""></a>
                 </div>
                 <form action="{{ route('search') }}" method="GET" class="search-form">
@@ -103,7 +109,13 @@
                 </div>
                 <div class="sm-logo">
                     <a href="{{ url('/') }}"><img
-                            src="{{ $web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png') }}"
+                             {!! img_attrs($web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 160px, 200px',
+                                                'width' => 200,
+                                                'height' => 80,
+                                            ]) !!}
                             alt=""></a>
                 </div>
                 <div class="sm-search">

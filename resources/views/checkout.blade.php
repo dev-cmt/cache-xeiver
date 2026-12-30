@@ -156,9 +156,15 @@
                                                                 class="fa fa-trash text-danger"></i></a>
                                                     </td>
                                                     <td class="text-left">
-                                                        <img width="50" height="50"
+                                                        <img
                                                              style="object-fit: cover; border-radius: 4px; margin-right: 8px; vertical-align: middle;"
-                                                             src="{{ $cartImage }}"
+                                                            {!! img_attrs($cartImage, [
+                                                                'widths' => [240, 360, 480, 720],
+                                                                'default' => 480,
+                                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                                'width' => 50,
+                                                                'height' => 50,
+                                                            ]) !!}
                                                              alt="{{ $item->name }}"
                                                              onerror="this.src='{{ asset('frontEnd/images/no_image.png') }}'">
                                                         <a style="font-size: 14px; vertical-align: middle;"

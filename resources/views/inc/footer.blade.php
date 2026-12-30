@@ -3,7 +3,13 @@
      <div class="custom-container">
          <div class="footer-content">
              <div class="footer-logo">
-                 <img src="{{ $web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png') }}" alt="">
+                 <img  {!! img_attrs($web_settings->get_logo ? asset($web_settings->get_logo->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 160px, 200px',
+                                                'width' => 200,
+                                                'height' => 80,
+                                            ]) !!} alt="">
                  <span>{{ $store['footer_intro'] ?? 'Quality products delivered to your doorstep.' }}</span>
              </div>
              <div class="footer-links1 item">
@@ -26,12 +32,48 @@
              <div class="pay item-2">
                  <span>We Accept</span>
                  <div class="pay-icons">
-                     <img src="{{ asset('frontEnd') }}/images/pay-1.jpg" alt="">
-                     <img src="{{ asset('frontEnd') }}/images/pay-2.jpg" alt="">
-                     <img src="{{ asset('frontEnd') }}/images/pay-3.jpg" alt="">
-                     <img src="{{ asset('frontEnd') }}/images/payment_icon_4.jpg" alt="">
-                     <img src="{{ asset('frontEnd') }}/images/payment_icon_5.jpg" alt="">
-                     <img src="{{ asset('frontEnd') }}/images/payment_icon_6.jpg" alt="">
+                     <img {!! img_attrs('frontEnd/images/pay-1.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
+                     <img {!! img_attrs('frontEnd/images/pay-2.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
+                     <img {!! img_attrs('frontEnd/images/pay-3.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
+                     <img {!! img_attrs('frontEnd/images/payment_icon_4.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
+                     <img {!! img_attrs('frontEnd/images/payment_icon_5.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
+                     <img {!! img_attrs('frontEnd/images/payment_icon_6.jpg', [
+                         'widths' => [240, 360, 480, 720],
+                         'default' => 480,
+                         'sizes' => '65px',
+                         'width' => 65,
+                         'height' => 40,
+                     ]) !!} alt="">
                  </div>
              </div>
              <div class="social item-2">

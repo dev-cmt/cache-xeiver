@@ -570,12 +570,24 @@
                                         </button>
                                         <div class="thumbs-wrapper">
                                             <div class="thumbs">
-                                                <img src="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                                <img  {!! img_attrs($data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                    'widths' => [240, 360, 480, 720],
+                                                    'default' => 480,
+                                                    'sizes' => '80px',
+                                                    'width' => 80,
+                                                    'height' => 80,
+                                                ]) !!}
                                                      class="thumb-img thumb-border"
                                                      data-image="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}">
                                                 @if ($data->gallery_images)
                                                     @foreach ($data->images as $photo)
-                                                        <img src="{{ $photo ? asset($photo) : asset('frontEnd/images/no_image.png') }}"
+                                                        <img  {!! img_attrs($photo ? asset($photo) : asset('frontEnd/images/no_image.png'), [
+                                                            'widths' => [240, 360, 480, 720],
+                                                            'default' => 480,
+                                                            'sizes' => '80px',
+                                                            'width' => 80,
+                                                            'height' => 80,
+                                                        ]) !!}
                                                              class="thumb-img"
                                                              data-image="{{ $photo ? asset($photo) : asset('frontEnd/images/no_image.png') }}">
                                                     @endforeach
@@ -597,7 +609,13 @@
 
                                     <!-- Main Image -->
                                     <div id="main_product_image">
-                                        <img src="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                        <img  {!! img_attrs($data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 100vw, 50vw',
+                                                'width' => 600,
+                                                'height' => 600,
+                                            ]) !!}
                                              class="block__pic"
                                              data-magnify-src="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}">
                                         <span class="main-prev main-nav">&lt;</span>
@@ -611,14 +629,26 @@
                                 <div class="gallery-section">
                                     <!-- Product Thumbnails -->
                                     <div class="product-thumb">
-                                        <img src="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                        <img  {!! img_attrs($data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '80px',
+                                                'width' => 80,
+                                                'height' => 80,
+                                            ]) !!}
                                              class="d-block mb-2 thumb-img thumb-border" alt=""
                                              data-image="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
                                              style="cursor: pointer;">
 
                                         @if ($data->gallery_images)
                                             @foreach ($data->images as $key => $photo)
-                                                <img src="{{ $photo ? asset($photo) : asset('frontEnd/images/no_image.png') }}"
+                                                <img  {!! img_attrs($photo ? asset($photo) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '80px',
+                                                'width' => 80,
+                                                'height' => 80,
+                                            ]) !!}
                                                      class="d-block mb-2 thumb-img" alt=""
                                                      data-image="{{ $photo ? asset($photo) : asset('frontEnd/images/no_image.png') }}"
                                                      style="cursor: pointer;">
@@ -629,7 +659,13 @@
                                     <!-- Main Product Image -->
                                     <div id="main_product_image" class="main-image-container">
                                         <div class="xzoom-container panzoom-style" id="panzoom">
-                                            <img src="{{ $data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                            <img  {!! img_attrs($data->get_thumb ? asset($data->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 100vw, 50vw',
+                                                'width' => 600,
+                                                'height' => 600,
+                                            ]) !!}
                                                  alt="{{ $data->name }}">
 
                                         </div>
@@ -714,7 +750,13 @@
                                                                        for="val_{{ $key }}{{ $key2 }}">
                                                                     <span class="image-span">
                                                                         <img class="attr_img"
-                                                                             src="{{ asset($item->image) ?? asset('frontEnd/images/no_image.png') }}"
+                                                                              {!! img_attrs(asset($item->image) ?? asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '50px',
+                                                'width' => 50,
+                                                'height' => 50,
+                                            ]) !!}
                                                                              height="50" width="50"
                                                                              alt="{{ $item->attribute_item_name }}">
                                                                     </span>
@@ -743,7 +785,13 @@
 
                                 {{-- @if ($data->get_size_chart)
                                 <div class="size-chart">
-                                    <img src="{{ asset($data->get_size_chart->file_url) }}" alt="">
+                                    <img  {!! img_attrs(asset($data->get_size_chart->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 100vw, 600px',
+                                                'width' => 600,
+                                                'height' => 800,
+                                            ]) !!} alt="">
                                 </div>
                             @endif --}}
 
@@ -805,10 +853,22 @@
                             <div class="product-item">
                                 <a href="{{ route('product.details', $item->slug ?: $item->id) }}">
                                     <div class="image">
-                                        <img src="{{ $item->get_thumb ? asset($item->get_thumb->file_url) : asset('frontEnd/images/no_image.png') }}"
+                                        <img  {!! img_attrs($item->get_thumb ? asset($item->get_thumb->file_url) : asset('frontEnd/images/no_image.png'), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!}
                                              class="thumb-img" alt="">
                                         @if ($item->get_hover)
-                                            <img src="{{ asset($item->get_hover->file_url) }}" alt=""
+                                            <img  {!! img_attrs(asset($item->get_hover->file_url), [
+                                                'widths' => [240, 360, 480, 720],
+                                                'default' => 480,
+                                                'sizes' => '(max-width: 767px) 48vw, 180px',
+                                                'width' => 400,
+                                                'height' => 400,
+                                            ]) !!} alt=""
                                                  class="hover-img">
                                         @endif
 
