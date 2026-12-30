@@ -149,6 +149,8 @@
                                                         ->filter()
                                                         ->map(fn($v, $k) => ucfirst(str_replace('_', ' ', $k)) . ': ' . str_replace('_', ' ', ucfirst($v)))
                                                         ->implode(', ');
+                                                    $packageName = $item->attributes['package_name'] ?? ($item->attributes->package_name ?? null);
+                                                    $comboItems = $item->attributes['combo_items'] ?? ($item->attributes->combo_items ?? []);
                                                 @endphp
                                                 <tr>
                                                     <td>
@@ -169,10 +171,24 @@
                                                              onerror="this.src='{{ asset('frontEnd/images/no_image.png') }}'">
                                                         <a style="font-size: 14px; vertical-align: middle;"
                                                             href="{{ route('product.details', $cartSlug) }}">{{ $item->name }}</a>
-                                                        @if ($variantLabel)
+                                                        @if(!empty($comboItems))
+                                                                <div class="mt-1">
+                                                                    @foreach($comboItems as $ci)
+                                                                        @php $ci = (array) $ci; @endphp
+                                                                        <div class="text-muted" style="font-size: 11px; line-height: 1.4;">
+                                                                            &bull; {{ $ci['name'] ?? '' }}@if(!empty($ci['variant_text'])) <span class="badge badge-info" style="font-size: 10px; font-weight: normal; background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">{{ $ci['variant_text'] }}</span>@endif
+                                                                        </div>
+                                                                    @endforeach
+                                                                </div>
+                                                        @elseif($variantLabel)
                                                             <span style="font-size: 14px" class="text-danger text-capitalize">
                                                                 {{ $variantLabel }}
                                                             </span>
+                                                        @endif
+                                                        @if($packageName)
+                                                            <div class="mt-1">
+                                                                <span class="badge badge-info" style="font-size: 11px; font-weight: normal; background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">{{ $packageName }}</span>
+                                                            </div>
                                                         @endif
                                                     </td>
                                                     <td>{{ $item->price }}</td>
